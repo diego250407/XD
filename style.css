@@ -1,0 +1,326 @@
+/* ===========================
+   ESTILOS GENERALES
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000000;
+    color:white;
+}
+
+/* ===========================
+      FONDO
+=========================== */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-2;
+
+    background:linear-gradient(
+        135deg,
+        #000000,
+        #000000,
+        #000000
+    );
+
+    background-size:300% 300%;
+
+    animation:fondo 12s ease infinite;
+}
+
+@keyframes fondo{
+
+    0%{
+        background-position:left;
+    }
+
+    50%{
+        background-position:right;
+    }
+
+    100%{
+        background-position:left;
+    }
+
+}
+
+.blur{
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.45;
+
+}
+
+.blur1{
+
+    background:#b830fc;
+
+    top:-80px;
+    left:-80px;
+
+}
+
+.blur2{
+
+    background:#9333ea;
+
+    bottom:-120px;
+    right:-100px;
+
+}
+
+/* ===========================
+       TARJETA
+=========================== */
+
+.card,
+.resultado{
+
+    width:90%;
+    max-width:520px;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:
+
+        0 15px 50px rgba(0,0,0,.35);
+
+    animation:aparecer .8s;
+
+}
+
+@keyframes aparecer{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ===========================
+      FOTO
+=========================== */
+
+.foto{
+
+    width:240px;
+    height:240px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    margin-bottom:25px;
+
+    border:3px solid rgba(255,255,255,.18);
+
+    box-shadow:
+
+        0 10px 30px rgba(0,0,0,.45);
+
+}
+
+/* ===========================
+      TEXTOS
+=========================== */
+
+h3{
+
+    color:#ffffff;
+
+    font-weight:400;
+
+    margin-bottom:10px;
+
+}
+
+h1{
+
+    font-size:2rem;
+
+    margin-bottom:18px;
+
+}
+
+p{
+
+    color:#d1d5db;
+
+    line-height:1.6;
+
+    margin-bottom:30px;
+
+}
+
+/* ===========================
+      BOTONES
+=========================== */
+
+.botones{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+}
+
+button{
+
+    padding:14px 34px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#btnSi{
+
+    background:#db1d1d;
+
+    color:white;
+
+}
+
+#btnSi:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+        0 10px 25px rgba(37,99,235,.45);
+
+}
+
+#btnNo{
+
+    background:#7391c1;
+
+    color:white;
+
+}
+
+#btnNo:hover{
+
+    background:#4b5563;
+
+}
+
+/* ===========================
+     PANTALLA FINAL
+=========================== */
+
+.oculto{
+
+    display:none;
+
+}
+/* BOTÓN FINAL */
+#continuar{
+    padding:16px 38px;
+    border:none;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+
+    /* colores */
+    background:linear-gradient(135deg,#ff4d6d,#ff006e);
+    color:white;
+
+    /* sombra */
+    box-shadow:
+        0 8px 20px rgba(255,0,110,.45),
+        0 4px 10px rgba(0,0,0,.25);
+
+    /* animación */
+    transition:all .25s ease;
+
+    position:relative;
+    overflow:hidden;
+}
+
+/* brillo */
+#continuar::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+    background:rgba(255,255,255,.25);
+    transform:skewX(-25deg);
+    transition:left .6s ease;
+}
+
+#continuar:hover::before{
+    left:130%;
+}
+
+/* cuando pasas el mouse */
+#continuar:hover{
+    transform:translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 14px 28px rgba(255,0,110,.55),
+        0 6px 14px rgba(0,0,0,.35);
+}
+
+/* cuando haces click */
+#continuar:active{
+    transform:translateY(1px) scale(.98);
+}
